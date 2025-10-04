@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Image Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image Gallery</h1>
+            <p>A responsive gallery showcasing beautiful images</p>
+            
+            <div class="controls">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search images..." class="search-input">
+                    <button id="searchBtn" class="search-btn">🔍</button>
+                </div>
+                
+                <div class="filter-container">
+                    <label for="categoryFilter">Filter by category:</label>
+                    <select id="categoryFilter" class="category-filter">
+                        <option value="all">All Images</option>
+                        <option value="nature">Nature</option>
+                        <option value="urban">Urban</option>
+                        <option value="landscape">Landscape</option>
+                        <option value="water">Water</option>
+                    </select>
+                </div>
+                
+                <div class="view-controls">
+                    <button id="gridView" class="view-btn active" title="Grid View">⊞</button>
+                    <button id="listView" class="view-btn" title="List View">☰</button>
+                </div>
+            </div>
+        </header>
+        
+        <div class="gallery" id="gallery">
+            <div class="gallery-item" data-category="landscape" data-title="mountain landscape" data-description="beautiful mountain scenery">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop" alt="Mountain Landscape">
+                <div class="overlay">
+                    <h3>Mountain Landscape</h3>
+                    <p>Beautiful mountain scenery</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="water" data-title="ocean waves" data-description="peaceful ocean view">
+                <img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=400&h=300&fit=crop" alt="Ocean Waves">
+                <div class="overlay">
+                    <h3>Ocean Waves</h3>
+                    <p>Peaceful ocean view</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="nature" data-title="forest path" data-description="mysterious forest trail">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=300&fit=crop" alt="Forest Path">
+                <div class="overlay">
+                    <h3>Forest Path</h3>
+                    <p>Mysterious forest trail</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="urban" data-title="city skyline" data-description="urban cityscape">
+                <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=400&h=300&fit=crop" alt="City Skyline">
+                <div class="overlay">
+                    <h3>City Skyline</h3>
+                    <p>Urban cityscape</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="water" data-title="sunset beach" data-description="golden hour at the beach">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=300&fit=crop" alt="Sunset Beach">
+                <div class="overlay">
+                    <h3>Sunset Beach</h3>
+                    <p>Golden hour at the beach</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="landscape" data-title="desert dunes" data-description="vast desert landscape">
+                <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=400&h=300&fit=crop" alt="Desert Dunes">
+                <div class="overlay">
+                    <h3>Desert Dunes</h3>
+                    <p>Vast desert landscape</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="landscape" data-title="snowy mountains" data-description="winter mountain peaks">
+                <img src="https://images.unsplash.com/photo-1551524164-687a55dd1126?w=400&h=300&fit=crop" alt="Snowy Mountains">
+                <div class="overlay">
+                    <h3>Snowy Mountains</h3>
+                    <p>Winter mountain peaks</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="water" data-title="lakeside view" data-description="tranquil lake reflection">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop" alt="Lakeside View">
+                <div class="overlay">
+                    <h3>Lakeside View</h3>
+                    <p>Tranquil lake reflection</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item" data-category="nature" data-title="flower garden" data-description="colorful blooming flowers">
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400&h=300&fit=crop" alt="Flower Garden">
+                <div class="overlay">
+                    <h3>Flower Garden</h3>
+                    <p>Colorful blooming flowers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-content">
+            <span class="close-lightbox">&times;</span>
+            <img id="lightbox-image" src="" alt="">
+            <div class="lightbox-info">
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-description"></p>
+            </div>
+            <div class="lightbox-nav">
+                <button id="prevBtn" class="nav-btn">❮</button>
+                <button id="nextBtn" class="nav-btn">❯</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Loading images...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
